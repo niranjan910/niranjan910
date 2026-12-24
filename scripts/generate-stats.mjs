@@ -7,6 +7,8 @@
 // Requires a GitHub token with `repo` + `read:user` scope (to see private
 // contributions/languages) passed as GH_STATS_TOKEN or GITHUB_TOKEN.
 
+import { readFileSync } from 'node:fs';
+
 const TOKEN = process.env.GH_STATS_TOKEN || process.env.GITHUB_TOKEN;
 const LOGIN = process.env.STATS_LOGIN || 'niranjan910';
 const MAX_LANGUAGES = 12;
@@ -156,14 +158,19 @@ function odometerSteps(final) {
 
 const THEMES = {
   dark: {
-    cardFill: '#0A0A0A', cardStroke: '#242424', shadowColor: '#000000', shadowOpacity: '0.5',
-    accent: '#A3E635', text: '#EDEDED', subtext: '#8A8A8A', barTrack: '#1C1C1C',
+    cardFill: '#0A0F1E', cardStroke: '#24304F',
+    accent: '#5CF2FF', text: '#EAF1FF', subtext: '#93A4C8', barTrack: '#1A2440',
   },
   light: {
-    cardFill: '#FFFFFF', cardStroke: '#E2E2E2', shadowColor: '#0A0A0A', shadowOpacity: '0.12',
+    cardFill: '#FFFFFF', cardStroke: '#E2E2E2',
     accent: '#4D7C0F', text: '#14171A', subtext: '#6B7280', barTrack: '#EFEFEF',
   },
 };
+
+// Embedded so the card uses the same typefaces as the rest of the README on every device.
+const FONT_CSS = [['Michroma', 'michroma'], ['Chakra Petch', 'chakra']].map(([family, file]) =>
+  `@font-face{font-family:'${family}';src:url(data:font/woff2;base64,${readFileSync(new URL(`../fonts/${file}.woff2`, import.meta.url), 'base64')})}`
+).join('');
 
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -180,14 +187,14 @@ function renderStatBlock({ x, textX, iconBegin, icon, accent, subtext, valueStep
   let valueSvg = '';
   valueSteps.slice(0, -1).forEach((v, i) => {
     const begin = iconBegin + stepDur * i;
-    valueSvg += `<text x="${textX}" y="274" font-size="32" font-weight="700" fill="${accent}" text-anchor="start" opacity="0">${v}<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.95;1" begin="${begin.toFixed(3)}s" dur="0.267s" fill="freeze"/></text>\n`;
+    valueSvg += `<text x="${textX}" y="274" font-size="27" font-family="Michroma, sans-serif" fill="${accent}" text-anchor="start" opacity="0">${v}<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.95;1" begin="${begin.toFixed(3)}s" dur="0.267s" fill="freeze"/></text>\n`;
   });
-  valueSvg += `<text x="${textX}" y="274" font-size="32" font-weight="700" fill="${accent}" text-anchor="start" opacity="0">${valueSteps.at(-1)}<animate attributeName="opacity" values="0;1" keyTimes="0;1" begin="${finalBegin.toFixed(3)}s" dur="0.15s" fill="freeze"/></text>\n`;
+  valueSvg += `<text x="${textX}" y="274" font-size="27" font-family="Michroma, sans-serif" fill="${accent}" text-anchor="start" opacity="0">${valueSteps.at(-1)}<animate attributeName="opacity" values="0;1" keyTimes="0;1" begin="${finalBegin.toFixed(3)}s" dur="0.15s" fill="freeze"/></text>\n`;
 
   let dateRangeSvg = '';
   if (dateRange !== undefined) {
     const dateBegin = labelBegin + 0.35;
-    dateRangeSvg = `<text x="${textX}" y="312" font-size="10" letter-spacing="0.2" fill="${subtext}" opacity="0">${esc(dateRange)}<animate attributeName="opacity" values="0;1" keyTimes="0;1" begin="${dateBegin.toFixed(3)}s" dur="0.25s" fill="freeze"/></text>\n`;
+    dateRangeSvg = `<text x="${textX}" y="314" font-size="13" letter-spacing="0.2" fill="${subtext}" opacity="0">${esc(dateRange)}<animate attributeName="opacity" values="0;1" keyTimes="0;1" begin="${dateBegin.toFixed(3)}s" dur="0.25s" fill="freeze"/></text>\n`;
   }
 
   return `    <g transform="translate(${x},232)">
@@ -195,10 +202,9 @@ function renderStatBlock({ x, textX, iconBegin, icon, accent, subtext, valueStep
       <g>
         ${icon(accent)}
         <animateTransform attributeName="transform" type="scale" values="0;1.18;1" keyTimes="0;0.65;1" begin="${iconBegin.toFixed(3)}s" dur="0.5s" fill="freeze"/>
-        <animateTransform attributeName="transform" type="scale" values="1;1.07;1" keyTimes="0;0.5;1" begin="${(iconBegin + 0.5).toFixed(3)}s" dur="2.6s" repeatCount="indefinite"/>
       </g>
     </g>
-${valueSvg}<text x="${textX}" y="296" font-size="12" letter-spacing="0.4" fill="${subtext}" opacity="0">${esc(label)}<animate attributeName="opacity" values="0;1" keyTimes="0;1" begin="${labelBegin.toFixed(3)}s" dur="0.25s" fill="freeze"/></text>
+${valueSvg}<text x="${textX}" y="296" font-size="16" letter-spacing="0.4" fill="${subtext}" opacity="0">${esc(label)}<animate attributeName="opacity" values="0;1" keyTimes="0;1" begin="${labelBegin.toFixed(3)}s" dur="0.25s" fill="freeze"/></text>
 ${dateRangeSvg}`;
 }
 
@@ -206,15 +212,15 @@ function renderLanguageRow({ x, pctX, rowIndex, lang, text, subtext, barTrack })
   const nameBegin = 2.9 + rowIndex * 0.15;
   const barBegin = nameBegin + 0.1;
   const pctBegin = nameBegin + 0.85;
-  const y = 356 + rowIndex * 34;
-  return `        <text x="${x}" y="${y}" font-size="12" fill="${text}" opacity="0">${esc(lang.name)}
+  const y = 374 + rowIndex * 36;
+  return `        <text x="${x}" y="${y}" font-size="16" fill="${text}" opacity="0">${esc(lang.name)}
           <animate attributeName="opacity" values="0;1" keyTimes="0;1" begin="${nameBegin.toFixed(3)}s" dur="0.3s" fill="freeze"/>
         </text>
-        <rect x="${x}" y="${y + 8}" width="388" height="8" rx="4" fill="${barTrack}"/>
-        <rect x="${x}" y="${y + 8}" width="0" height="8" rx="4" fill="${lang.color}">
+        <rect x="${x}" y="${y + 8}" width="388" height="5" fill="${barTrack}"/>
+        <rect x="${x}" y="${y + 8}" width="0" height="5" fill="${lang.color}">
           <animate attributeName="width" from="0" to="${lang.barWidth}" begin="${barBegin.toFixed(3)}s" dur="0.9s" calcMode="spline" keySplines="0.25 0.1 0.25 1" fill="freeze"/>
         </rect>
-        <text x="${pctX}" y="${y}" font-size="12" text-anchor="end" fill="${subtext}" opacity="0">${esc(lang.percentLabel)}
+        <text x="${pctX}" y="${y}" font-size="16" text-anchor="end" fill="${subtext}" opacity="0">${esc(lang.percentLabel)}
           <animate attributeName="opacity" values="0;1" keyTimes="0;1" begin="${pctBegin.toFixed(3)}s" dur="0.3s" fill="freeze"/>
         </text>
 `;
@@ -251,49 +257,34 @@ function renderCard(theme, data) {
     }),
   ].join('\n');
 
-  return `<svg width="880" height="406" viewBox="0 0 880 406" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub stats for ${esc(data.login)}">
+  return `<svg width="880" height="430" viewBox="0 0 880 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub stats for ${esc(data.login)}">
   <title>GitHub stats for ${esc(data.login)}</title>
   <defs>
-    <filter id="shadow-${theme}" x="-10%" y="-10%" width="120%" height="130%">
-      <feDropShadow dx="0" dy="6" stdDeviation="14" flood-color="${t.shadowColor}" flood-opacity="${t.shadowOpacity}"/>
-    </filter>
-    <filter id="glow-${theme}" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="30"/>
-    </filter>
+    <style>${FONT_CSS}</style>
     <clipPath id="cardClip-${theme}">
-      <rect x="1" y="1" width="878" height="404" rx="18"/>
+      <rect x="1" y="1" width="878" height="428" rx="4"/>
     </clipPath>
   </defs>
 
-  <g filter="url(#shadow-${theme})">
-    <rect x="1" y="1" width="878" height="404" rx="18" fill="${t.cardFill}" stroke="${t.cardStroke}" stroke-width="1"/>
+  <g>
+    <rect x="1" y="1" width="878" height="428" rx="4" fill="${t.cardFill}" stroke="${t.cardStroke}" stroke-width="1"/>
   </g>
 
   <g clip-path="url(#cardClip-${theme})">
-    <circle cx="820" cy="20" r="120" fill="${t.accent}" opacity="0.08" filter="url(#glow-${theme})">
-      <animate attributeName="opacity" values="0.05;0.11;0.05" keyTimes="0;0.5;1" dur="6s" repeatCount="indefinite"/>
-    </circle>
 
-    <circle cx="760" cy="40" r="2.0" fill="${t.accent}" opacity="0.08"><animate attributeName="opacity" values="0.06;0.55;0.06" keyTimes="0;0.5;1" begin="0.0s" dur="3.2s" repeatCount="indefinite"/></circle>
-    <circle cx="800" cy="90" r="1.4" fill="${t.accent}" opacity="0.08"><animate attributeName="opacity" values="0.06;0.4;0.06" keyTimes="0;0.5;1" begin="0.6s" dur="2.6s" repeatCount="indefinite"/></circle>
-    <circle cx="820" cy="55" r="1.8" fill="${t.accent}" opacity="0.08"><animate attributeName="opacity" values="0.06;0.5;0.06" keyTimes="0;0.5;1" begin="1.2s" dur="3.8s" repeatCount="indefinite"/></circle>
-    <circle cx="700" cy="130" r="1.3" fill="${t.accent}" opacity="0.08"><animate attributeName="opacity" values="0.06;0.35;0.06" keyTimes="0;0.5;1" begin="0.3s" dur="2.9s" repeatCount="indefinite"/></circle>
-    <circle cx="60" cy="320" r="1.6" fill="${t.accent}" opacity="0.08"><animate attributeName="opacity" values="0.06;0.4;0.06" keyTimes="0;0.5;1" begin="0.9s" dur="3.4s" repeatCount="indefinite"/></circle>
-    <circle cx="830" cy="320" r="1.4" fill="${t.accent}" opacity="0.08"><animate attributeName="opacity" values="0.06;0.45;0.06" keyTimes="0;0.5;1" begin="1.6s" dur="3.0s" repeatCount="indefinite"/></circle>
-    <circle cx="140" cy="30" r="1.5" fill="${t.accent}" opacity="0.08"><animate attributeName="opacity" values="0.06;0.35;0.06" keyTimes="0;0.5;1" begin="2.0s" dur="3.6s" repeatCount="indefinite"/></circle>
 
     <g transform="translate(0,-174)">
-    <g font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">
+    <g font-family="'Chakra Petch', sans-serif">
 
 ${statsBlock}
     </g>
 
-    <text x="32" y="338" font-size="13" letter-spacing="0.6" fill="${t.subtext}"
-      font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" opacity="0">TOP LANGUAGES
+    <text x="32" y="342" font-size="15" fill="${t.text}"
+      font-family="Michroma, sans-serif" opacity="0">Top Languages
       <animate attributeName="opacity" values="0;1" keyTimes="0;1" begin="2.7s" dur="0.3s" fill="freeze"/>
     </text>
 
-    <g font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">
+    <g font-family="'Chakra Petch', sans-serif">
 ${languageRows}    </g>
   </g>
   </g>

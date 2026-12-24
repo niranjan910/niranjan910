@@ -1,28 +1,26 @@
-<a href="https://github.com/niranjan910"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/niranjan910/niranjan910/main/hero/dark.svg?v=2"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/niranjan910/niranjan910/main/hero/light.svg?v=2"><img src="https://raw.githubusercontent.com/niranjan910/niranjan910/main/hero/dark.svg?v=2" width="100%" alt="Niranjan Kumar, Frontend Dev and AI Product Builder"></picture></a>
-
-I build websites and AI products at **SmartSchool Education Ltd** in Noida, India.<br>
-Building • Learning • Shipping
-
-**[Portfolio](https://niranjan-portfolio-bice.vercel.app)** &nbsp;·&nbsp; **[LinkedIn](https://www.linkedin.com/in/niranjan-k-a83517229)** &nbsp;·&nbsp; **[niranjan991100@gmail.com](mailto:niranjan991100@gmail.com)** &nbsp;·&nbsp; +91 96411 43646
-
-## Live Projects
-
-<a href="https://egnconnectx.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/niranjan910/niranjan910/main/projects/egnconnectx-dark.svg?v=2"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/niranjan910/niranjan910/main/projects/egnconnectx-light.svg?v=2"><img src="https://raw.githubusercontent.com/niranjan910/niranjan910/main/projects/egnconnectx-dark.svg?v=2" width="100%" alt="EGN Connect X, egnconnectx.com"></picture></a>
-<a href="https://altuseducation.in/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/niranjan910/niranjan910/main/projects/altuseducation-dark.svg?v=2"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/niranjan910/niranjan910/main/projects/altuseducation-light.svg?v=2"><img src="https://raw.githubusercontent.com/niranjan910/niranjan910/main/projects/altuseducation-dark.svg?v=2" width="100%" alt="Altus Education, altuseducation.in"></picture></a>
-<a href="https://studynlearn.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/niranjan910/niranjan910/main/projects/studynlearn-dark.svg?v=2"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/niranjan910/niranjan910/main/projects/studynlearn-light.svg?v=2"><img src="https://raw.githubusercontent.com/niranjan910/niranjan910/main/projects/studynlearn-dark.svg?v=2" width="100%" alt="StudyNLearn, studynlearn.com"></picture></a>
-<a href="https://smartschoolonline.in/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/niranjan910/niranjan910/main/projects/smartschool-dark.svg?v=2"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/niranjan910/niranjan910/main/projects/smartschool-light.svg?v=2"><img src="https://raw.githubusercontent.com/niranjan910/niranjan910/main/projects/smartschool-dark.svg?v=2" width="100%" alt="SmartSchool, smartschoolonline.in"></picture></a>
-<a href="https://snlsolution.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/niranjan910/niranjan910/main/projects/snlsolutions-dark.svg?v=2"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/niranjan910/niranjan910/main/projects/snlsolutions-light.svg?v=2"><img src="https://raw.githubusercontent.com/niranjan910/niranjan910/main/projects/snlsolutions-dark.svg?v=2" width="100%" alt="SNL Solutions, snlsolution.com"></picture></a>
-
-## Stack
-
-| Area | Tools |
-|:--|:--|
-| **Frontend** | React, Next.js, Tailwind |
-| **Motion** | Framer Motion |
-| **Backend** | Python, MySQL, PostgreSQL |
-| **AI** | ChatGPT, Claude, Claude Code |
-| **Design** | Figma, UI/UX Systems |
-
-## GitHub Stats
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/niranjan910/niranjan910/main/stats/dark.svg?v=3076c19709"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/niranjan910/niranjan910/main/stats/light.svg?v=3076c19709"><img src="https://raw.githubusercontent.com/niranjan910/niranjan910/main/stats/dark.svg?v=3076c19709" width="100%" alt="GitHub stats for niranjan910"></picture>
+<a href="https://github.com/niranjan910"><img src="hero/hero.svg" width="100%" alt="Niranjan Kumar, Frontend Dev and AI Product Builder at SmartSchool Education Ltd, Noida, India"></a>
+<p align="center">
+<a href="https://niranjan-portfolio-bice.vercel.app"><img src="ui/link-portfolio.svg" width="172" alt="Portfolio"></a>
+<a href="https://www.linkedin.com/in/niranjan-k-a83517229"><img src="ui/link-linkedin.svg" width="172" alt="LinkedIn"></a>
+<a href="mailto:niranjan991100@gmail.com"><img src="ui/link-email.svg" width="172" alt="Email"></a>
+<br><a href="mailto:niranjan991100@gmail.com">niranjan991100@gmail.com</a> &nbsp;·&nbsp; +91 96411 43646
+<br>Building • Learning • Shipping</p>
+<h2 align="center"><img src="ui/heading-projects.svg" width="410" alt="12 Live Projects"></h2>
+<p align="center">
+<a href="https://egnconnectx.com/"><img src="projects/egnconnectx.svg" width="410" alt="EGN ConnectX: Education leadership summit"></a>
+<a href="https://egn-connectx-3d-design.vercel.app/"><img src="projects/egn-floor-plan.svg" width="410" alt="EGN 3D Floor Plan: Interactive event venue"></a>
+<a href="https://altuseducation.in/"><img src="projects/altuseducation.svg" width="410" alt="Altus Education: Online AI and data courses"></a>
+<a href="https://studynlearn.com/"><img src="projects/studynlearn.svg" width="410" alt="StudynLearn: Smart classroom solutions"></a>
+<a href="https://smartschoolonline.in/"><img src="projects/smartschool.svg" width="410" alt="SmartSchool: EdTech for schools"></a>
+<a href="https://smartschool-experience-center.vercel.app/"><img src="projects/experience-center.svg" width="410" alt="Experience Center: SmartSchool classroom tech store"></a>
+<a href="https://snlsolution.com/"><img src="projects/snlsolutions.svg" width="410" alt="SNL Solutions: Studio and smart class setups"></a>
+<a href="https://www.shivgn.com/"><img src="projects/shivgn.svg" width="410" alt="Shivgn International: Window to Indian manufacturing"></a>
+<a href="https://fairtekgroup.com/"><img src="projects/fairtek.svg" width="410" alt="Fairtek: Electrical switchgear"></a>
+<a href="https://lendingbazaar.in/"><img src="projects/lendingbazaar.svg" width="410" alt="Lending Bazaar: Financial distribution"></a>
+<a href="https://thinkgrid-sage.vercel.app/"><img src="projects/thinkgrid.svg" width="410" alt="ThinkGrid: Whiteboard and mind map tool"></a>
+<a href="https://niranjan-portfolio-bice.vercel.app/"><img src="projects/portfolio.svg" width="410" alt="My Portfolio: Selected design and web work"></a>
+</p>
+<h2 align="center"><img src="ui/heading-stack.svg" width="410" alt="Stack"></h2>
+<img src="ui/stack.svg" width="100%" alt="Frontend: React, Next.js, Tailwind; Motion: Framer Motion; Backend: Python, MySQL, PostgreSQL; AI: ChatGPT, Claude, Claude Code; Design: Figma, UI/UX Systems">
+<h2 align="center"><img src="ui/heading-stats.svg" width="410" alt="GitHub Stats"></h2>
+<img src="stats/dark.svg?v=78a9f9130a" width="100%" alt="GitHub stats for niranjan910">
