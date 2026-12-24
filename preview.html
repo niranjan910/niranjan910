@@ -1,63 +1,30 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>niranjan910 — README preview</title>
-<style>
-  :root { --bg:#0d1117; --fg:#e6edf3; --border:#30363d; }
-  html[data-theme="light"] { --bg:#ffffff; --fg:#1f2328; --border:#d1d9e0; }
-  body { margin:0; background:var(--bg); color:var(--fg);
-         font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-  .wrap { max-width:900px; margin:0 auto; padding:32px 16px 64px; text-align:center; }
-  h2 { text-align:left; margin:32px 0 12px; }
-  img { max-width:100%; }
-  .bar { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--border);
-         padding:10px 16px; display:flex; gap:10px; align-items:center; justify-content:center; }
-  button { background:transparent; color:var(--fg); border:1px solid var(--border);
-           border-radius:6px; padding:6px 12px; cursor:pointer; font:inherit; }
-  button[aria-pressed="true"] { border-color:#2f81f7; }
-  .hint { opacity:.6; font-size:12px; }
-</style>
-</head>
-<body>
-<div class="bar">
-  <button id="dark" aria-pressed="true">Dark</button>
-  <button id="light" aria-pressed="false">Light</button>
-  <button id="reload">Reload assets</button>
-  <span class="hint">local SVGs — reflects your working tree</span>
-</div>
-
-<div class="wrap">
-  <a href="https://github.com/niranjan910">
-    <img data-src="hero/{theme}.svg" width="100%" alt="Niranjan Kumar, Frontend Dev and AI Product Builder">
-  </a>
-
-  <h2>Live Projects</h2>
-
-    <a href="https://egnconnectx.com/"><img data-src="projects/egnconnectx-{theme}.svg" width="100%" alt="EGN Connect X"></a>
-    <a href="https://altuseducation.in/"><img data-src="projects/altuseducation-{theme}.svg" width="100%" alt="Altus Education"></a>
-    <a href="https://studynlearn.com/"><img data-src="projects/studynlearn-{theme}.svg" width="100%" alt="StudyNLearn"></a>
-    <a href="https://smartschoolonline.in/"><img data-src="projects/smartschool-{theme}.svg" width="100%" alt="SmartSchool"></a>
-    <a href="https://snlsolution.com/"><img data-src="projects/snlsolutions-{theme}.svg" width="100%" alt="SNL Solutions"></a>
-
-  <h2>GitHub Stats</h2>
-  <img data-src="stats/{theme}.svg" width="100%" alt="GitHub stats for niranjan910">
-</div>
-
-<script>
-  const imgs = [...document.querySelectorAll('img[data-src]')];
-  function render() {
-    const theme = document.documentElement.dataset.theme;
-    const bust = Date.now();
-    imgs.forEach(i => i.src = i.dataset.src.replace('{theme}', theme) + '?t=' + bust);
-    dark.setAttribute('aria-pressed', theme === 'dark');
-    light.setAttribute('aria-pressed', theme === 'light');
-  }
-  dark.onclick = () => { document.documentElement.dataset.theme = 'dark'; render(); };
-  light.onclick = () => { document.documentElement.dataset.theme = 'light'; render(); };
-  reload.onclick = render;
-  render();
-</script>
-</body>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>README preview</title>
+<style>:root{color-scheme:light dark}body{max-width:846px;margin:auto;padding:24px 16px;font:16px/1.5 "Segoe UI",sans-serif;background:light-dark(#fff,#0d1117);color:light-dark(#1f2328,#f0f6fc)}img{max-width:100%}a{color:light-dark(#0969da,#4493f8)}h2{border-bottom:1px solid light-dark(#d1d9e0,#3d444d);padding-bottom:.3em;margin:24px 0 16px}</style>
+<a href="https://github.com/niranjan910"><img src="hero/hero.svg" width="100%" alt="Niranjan Kumar, Frontend Dev and AI Product Builder at SmartSchool Education Ltd, Noida, India"></a>
+<p align="center">
+<a href="https://niranjan-portfolio-bice.vercel.app"><img src="ui/link-portfolio.svg" width="172" alt="Portfolio"></a>
+<a href="https://www.linkedin.com/in/niranjan-k-a83517229"><img src="ui/link-linkedin.svg" width="172" alt="LinkedIn"></a>
+<a href="mailto:niranjan991100@gmail.com"><img src="ui/link-email.svg" width="172" alt="Email"></a>
+<br><a href="mailto:niranjan991100@gmail.com">niranjan991100@gmail.com</a> &nbsp;·&nbsp; +91 96411 43646
+<br>Building • Learning • Shipping</p>
+<h2 align="center"><img src="ui/heading-projects.svg" width="410" alt="12 Live Projects"></h2>
+<p align="center">
+<a href="https://egnconnectx.com/"><img src="projects/egnconnectx.svg" width="410" alt="EGN ConnectX: Education leadership summit"></a>
+<a href="https://egn-connectx-3d-design.vercel.app/"><img src="projects/egn-floor-plan.svg" width="410" alt="EGN 3D Floor Plan: Interactive event venue"></a>
+<a href="https://altuseducation.in/"><img src="projects/altuseducation.svg" width="410" alt="Altus Education: Online AI and data courses"></a>
+<a href="https://studynlearn.com/"><img src="projects/studynlearn.svg" width="410" alt="StudynLearn: Smart classroom solutions"></a>
+<a href="https://smartschoolonline.in/"><img src="projects/smartschool.svg" width="410" alt="SmartSchool: EdTech for schools"></a>
+<a href="https://smartschool-experience-center.vercel.app/"><img src="projects/experience-center.svg" width="410" alt="Experience Center: SmartSchool classroom tech store"></a>
+<a href="https://snlsolution.com/"><img src="projects/snlsolutions.svg" width="410" alt="SNL Solutions: Studio and smart class setups"></a>
+<a href="https://www.shivgn.com/"><img src="projects/shivgn.svg" width="410" alt="Shivgn International: Window to Indian manufacturing"></a>
+<a href="https://fairtekgroup.com/"><img src="projects/fairtek.svg" width="410" alt="Fairtek: Electrical switchgear"></a>
+<a href="https://lendingbazaar.in/"><img src="projects/lendingbazaar.svg" width="410" alt="Lending Bazaar: Financial distribution"></a>
+<a href="https://thinkgrid-sage.vercel.app/"><img src="projects/thinkgrid.svg" width="410" alt="ThinkGrid: Whiteboard and mind map tool"></a>
+<a href="https://niranjan-portfolio-bice.vercel.app/"><img src="projects/portfolio.svg" width="410" alt="My Portfolio: Selected design and web work"></a>
+</p>
+<h2 align="center"><img src="ui/heading-stack.svg" width="410" alt="Stack"></h2>
+<img src="ui/stack.svg" width="100%" alt="Frontend: React, Next.js, Tailwind; Motion: Framer Motion; Backend: Python, MySQL, PostgreSQL; AI: ChatGPT, Claude, Claude Code; Design: Figma, UI/UX Systems">
+<h2 align="center"><img src="ui/heading-stats.svg" width="410" alt="GitHub Stats"></h2>
+<img src="stats/dark.svg?v=78a9f9130a" width="100%" alt="GitHub stats for niranjan910">
 </html>
