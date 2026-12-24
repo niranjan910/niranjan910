@@ -3,7 +3,7 @@
 Add a live project: add a line to PROJECTS, then run  python scripts/generate-readme.py
 Needs: pip install fonttools brotli. Text is drawn as outlines so the font looks the same everywhere.
 """
-import math, re
+import hashlib, math, re
 from html import escape
 from pathlib import Path
 from fontTools.ttLib import TTFont
@@ -47,10 +47,10 @@ LINKS = [('portfolio', 'Portfolio', 'https://niranjan-portfolio-bice.vercel.app'
          ('linkedin', 'LinkedIn', 'https://www.linkedin.com/in/niranjan-k-a83517229'),
          ('email', 'Email', 'mailto:niranjan991100@gmail.com')]
 
-FONTS = {k: TTFont(ROOT / f'fonts/{k}.woff2') for k in ('michroma', 'chakra')}
+FONTS = {k: TTFont(ROOT / f'fonts/{k}.woff2') for k in ('display', 'text')}
 
 
-def text(s, x, y, size, fill, font='chakra', max_w=None, anchor='start', track=0):
+def text(s, x, y, size, fill, font='text', max_w=None, anchor='start', track=0):
     f = FONTS[font]
     cmap, glyphs, hmtx = f.getBestCmap(), f.getGlyphSet(), f['hmtx']
     names = [cmap[ord(c)] for c in s]
@@ -81,7 +81,7 @@ def frame(w, h, cut, fill=PANEL, stroke=LINE):
 
 
 def hero():
-    cx, cy, r = 652, 222, 142
+    cx, cy, r = 668, 218, 136
     css = '''.m{transform-box:view-box;transform-origin:0 0;animation:spin 18s cubic-bezier(.37,0,.63,1) infinite alternate}
 @keyframes spin{from{transform:scaleX(1)}to{transform:scaleX(-1)}}
 .s{animation:orbit linear infinite}@keyframes orbit{to{offset-distance:100%}}
@@ -90,7 +90,7 @@ def hero():
     n = 9
     meridians = ''.join(f'<circle class="m" r="{r}" vector-effect="non-scaling-stroke" style="animation-delay:{-36*i/(2*n):.2f}s"/>' for i in range(n))
     lats = ''.join(f'<path d="M{-r*math.cos(a):.1f} {r*math.sin(a):.1f}H{r*math.cos(a):.1f}"/>' for a in (math.radians(d) for d in range(-75, 76, 15)))
-    orbits = [(206, 50, 26), (190, 66, 34), (174, 34, 21)]
+    orbits = [(194, 50, 26), (182, 66, 34), (168, 34, 21)]
     rings = sats = ''
     for o, (rx, ry, dur) in enumerate(orbits):
         d = f'M{-rx} 0A{rx} {ry} 0 1 1 {rx} 0A{rx} {ry} 0 1 1 {-rx} 0'
@@ -99,7 +99,8 @@ def hero():
         dots = ''.join(f'<g class="s" style="offset-path:path(\'{d}\');offset-distance:{100*i/cnt:.0f}%;animation-duration:{dur}s;animation-delay:{-dur*i/cnt:.2f}s">'
                        f'<circle r="9" fill="{CYAN}" opacity=".18"/><circle r="3.6" fill="{ICE}"/></g>' for i in range(cnt))
         rings += f'<g transform="rotate({turn})"><path d="{d}" fill="none" stroke="{SUB}" stroke-opacity=".45"/>{dots}</g>'
-    stars = ''.join(f'<circle cx="{(i*197+61)%872+4}" cy="{(i*113+29)%432+4}" r="{(.6,.9,1.3)[i%3]}" opacity="{(.25,.45,.7)[i%3]}"/>' for i in range(70))
+    stars = ''.join(f'<circle cx="{(i*197+61)%872+4}" cy="{(i*113+29)%432+4}" r="{(.6,.9,1.3)[i%3]}" opacity="{(.25,.45,.7)[i%3]}"/>' for i in range(70)
+                    if not ((i*197+61)%872 < 450 and 45 < (i*113+29)%432 < 415))  # keep stars off the text
     body = f'''{frame(880, 440, 34, BG)}
 <g fill="{ICE}">{stars}</g>
 <radialGradient id="a"><stop offset=".55" stop-color="{BLUE}" stop-opacity=".05"/><stop offset=".78" stop-color="{BLUE}" stop-opacity=".42"/><stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></radialGradient>
@@ -108,42 +109,42 @@ def hero():
 <linearGradient id="w" gradientUnits="userSpaceOnUse" x1="{-r}" y1="{-r}" x2="{r}" y2="{r}"><stop stop-color="{CYAN}"/><stop offset=".5" stop-color="{BLUE}"/><stop offset="1" stop-color="{PINK}"/></linearGradient>
 <g fill="none" stroke="url(#w)" stroke-width="1.1"><g stroke-opacity=".8">{meridians}</g><g stroke-opacity=".45">{lats}</g><circle r="{r}" stroke-width="2"/></g>
 {rings}</g>
-{text('Niranjan', 44, 128, 54, ICE, 'michroma', 372)}
-{text('Kumar', 44, 194, 54, ICE, 'michroma', 372)}
-<path d="M44 226H132L142 236H250" fill="none" stroke="url(#g)" stroke-width="3"/>
-{text('Frontend Dev', 44, 284, 28, ICE)}
-{text('AI Product Builder', 44, 320, 28, CYAN)}
-{text('SmartSchool Education Ltd', 44, 370, 20, SUB)}
-{text('Noida, India', 44, 396, 20, SUB)}'''
+{text('Niranjan', 42, 118, 72, ICE, 'display', 400)}
+{text('Kumar', 42, 192, 72, ICE, 'display', 400)}
+<path d="M44 224H132L142 234H300" fill="none" stroke="url(#g)" stroke-width="4"/>
+{text('Frontend Dev', 44, 286, 36, ICE)}
+{text('AI Product Builder', 44, 328, 36, CYAN)}
+{text('SmartSchool Education Ltd, Noida', 44, 376, 24, SUB)}
+{text('Building · Learning · Shipping', 44, 406, 24, SUB)}'''
     return svg(880, 440, 'Niranjan Kumar, Frontend Dev and AI Product Builder', body, css)
 
 
 def card(name, what, url, icon):
     dom = re.sub(r'^https://(www\.)?|/$', '', url)
-    return svg(410, 128, f'{name}: {what}. {dom}', f'''{frame(410, 128, 20)}
+    return svg(410, 140, f'{name}: {what}. {dom}', f'''{frame(410, 140, 20)}
 <path d="M1 34V1H60" fill="none" stroke="url(#g)" stroke-width="3"/>
-<g transform="translate(24 36) scale(1.17)"><path d="{icon}" fill="none" stroke="url(#g)" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></g>
-{text(name, 102, 46, 19, ICE, 'michroma', 262)}
-{text(what, 102, 74, 18, SUB, max_w=290)}
-{text(dom, 102, 101, 16, CYAN, max_w=290)}''')
+<g transform="translate(20 42) scale(1.17)"><path d="{icon}" fill="none" stroke="url(#g)" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></g>
+{text(name, 94, 50, 24, ICE, 'display', 296)}
+{text(what, 94, 82, 21, SUB, max_w=292)}
+{text(dom, 94, 112, 19, CYAN, max_w=292)}''')
 
 
 def heading(s):
-    return svg(410, 40, s, f'{frame(410, 40, 12, BG)}<path d="M16 12L24 20L16 28M26 12L34 20L26 28" fill="none" stroke="url(#g)" stroke-width="2.5"/>{text(s, 50, 27, 18, ICE, "michroma")}')
+    return svg(410, 56, s, f'<path d="M1 1H398L409 12V55H12L1 44Z" fill="{BG}" stroke="{LINE}" stroke-width="1.5"/><path d="M18 18L28 28L18 38M31 18L41 28L31 38" fill="none" stroke="url(#g)" stroke-width="3.5"/>{text(s, 58, 38, 27, ICE, "display")}')
 
 
 def stack():
     rows = ''
     for i, (k, v) in enumerate(STACK):
-        y = 52 + i * 56
-        rows += text(k, 40, y + 2, 20, CYAN, 'michroma') + text(v, 270, y + 3, 27, ICE)
+        y = 62 + i * 66
+        rows += text(k, 36, y + 2, 28, CYAN, 'display') + text(v, 286, y + 3, 34, ICE)
         if i:
-            rows += f'<path d="M40 {y-32}H840" stroke="{LINE}"/>'
-    return svg(880, 316, 'Stack. ' + '. '.join(f'{k}: {v}' for k, v in STACK), frame(880, 316, 26) + rows)
+            rows += f'<path d="M36 {y-39}H844" stroke="{LINE}"/>'
+    return svg(880, 376, 'Stack. ' + '. '.join(f'{k}: {v}' for k, v in STACK), frame(880, 376, 26) + rows)
 
 
 def button(s):
-    return svg(172, 46, s, frame(172, 46, 12, PANEL, 'url(#g)') + text(s, 86, 29, 15, ICE, 'michroma', anchor='middle'))
+    return svg(172, 46, s, frame(172, 46, 12, PANEL, 'url(#g)') + text(s, 86, 30, 19, ICE, 'display', anchor='middle'))
 
 
 def write(rel, s):
@@ -168,7 +169,7 @@ stats_v = (m and m.group(1)) or ''
 
 
 def head(f):
-    return f'<h2 align="center"><img src="ui/heading-{f}.svg" width="410" alt="{heads[f]}"></h2>'
+    return f'<h3 align="center"><img src="ui/heading-{f}.svg" width="410" alt="{heads[f]}"></h3>'
 
 
 body = '\n'.join([
@@ -176,7 +177,7 @@ body = '\n'.join([
     '<p align="center">',
     *[f'<a href="{u}"><img src="ui/link-{f}.svg" width="172" alt="{s}"></a>' for f, s, u in LINKS],
     '<br><a href="mailto:niranjan991100@gmail.com">niranjan991100@gmail.com</a> &nbsp;·&nbsp; +91 96411 43646',
-    '<br>Building • Learning • Shipping</p>',
+    '</p>',
     head('projects'),
     # Fixed width: two per row on a laptop, one per row on a phone.
     '<p align="center">',
@@ -187,8 +188,10 @@ body = '\n'.join([
     head('stats'),
     f'<img src="stats/dark.svg{stats_v}" width="100%" alt="GitHub stats for niranjan910">',
 ]) + '\n'
+# GitHub and browsers cache images by URL, so tie each URL to the file's content.
+body = re.sub(r'src="((?:hero|projects|ui)/[^"]+)"', lambda m: f'src="{m[1]}?v={hashlib.sha1((ROOT / m[1]).read_bytes()).hexdigest()[:8]}"', body)
 write('README.md', body)
 write('preview.html', '''<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>README preview</title>
-<style>:root{color-scheme:light dark}body{max-width:846px;margin:auto;padding:24px 16px;font:16px/1.5 "Segoe UI",sans-serif;background:light-dark(#fff,#0d1117);color:light-dark(#1f2328,#f0f6fc)}img{max-width:100%}a{color:light-dark(#0969da,#4493f8)}h2{border-bottom:1px solid light-dark(#d1d9e0,#3d444d);padding-bottom:.3em;margin:24px 0 16px}</style>
+<style>:root{color-scheme:light dark}body{max-width:846px;margin:auto;padding:24px 16px;font:16px/1.5 "Segoe UI",sans-serif;background:light-dark(#fff,#0d1117);color:light-dark(#1f2328,#f0f6fc)}img{max-width:100%}a{color:light-dark(#0969da,#4493f8)}h3{margin:24px 0 16px}</style>
 ''' + body + '</html>\n')
