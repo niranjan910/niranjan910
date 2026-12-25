@@ -23,4 +23,4 @@
 <h2 align="center"><img src="ui/heading-stack.svg" width="410" alt="Stack"></h2>
 <img src="ui/stack.svg" width="100%" alt="Frontend: React, Next.js, Tailwind; Motion: Framer Motion; Backend: Python, MySQL, PostgreSQL; AI: ChatGPT, Claude, Claude Code; Design: Figma, UI/UX Systems">
 <h2 align="center"><img src="ui/heading-stats.svg" width="410" alt="GitHub Stats"></h2>
-<img src="stats/dark.svg?v=762398cf64" width="100%" alt="GitHub stats for niranjan910">
+<img src="stats/dark.svg?v=760c344b74" width="100%" alt="GitHub stats for niranjan910">
